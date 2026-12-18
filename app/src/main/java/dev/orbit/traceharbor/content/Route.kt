@@ -6,8 +6,8 @@ import kotlin.math.abs
 data class Chart(val name: String, val reefs: Set<Int>, val stops: List<Int>)
 val charts = listOf(
     Chart("Breakwater", setOf(6, 7, 8, 16, 17), listOf(4, 12, 24)),
-    Chart("North passage", setOf(2, 6, 8, 11, 13, 18, 21), listOf(15, 7, 4, 24)),
-    Chart("Tidal race", setOf(1, 3, 8, 11, 16, 18, 23), listOf(20, 12, 2, 4, 24))
+    Chart("North passage", setOf(2, 6, 11, 13, 18, 21), listOf(15, 7, 4, 24)),
+    Chart("Tidal race", setOf(1, 8, 11, 16, 18, 23), listOf(20, 12, 2, 4, 24))
 )
 
 data class Route(val chart: Chart, val path: List<Int> = listOf(0)) {
