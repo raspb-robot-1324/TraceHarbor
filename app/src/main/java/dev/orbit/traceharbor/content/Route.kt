@@ -13,6 +13,7 @@ val charts = listOf(
 data class Route(val chart: Chart, val path: List<Int> = listOf(0)) {
     val next = chart.stops.firstOrNull { it !in path }
     val complete get() = next == null
+    val deadEnd get() = !complete && (0..24).none(::legal)
     fun legal(tile: Int): Boolean {
         val here = path.last()
         return !complete && tile in 0..24 && tile !in path && tile !in chart.reefs &&
