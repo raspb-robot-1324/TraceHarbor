@@ -38,7 +38,8 @@ fun HomePage() {
         label("TRACE HARBOR    /    0${index + 1}    ${route.chart.name}", 24, mint)
         label(when {
             route.complete -> "Docked in ${route.path.size - 1} moves"
-            route.deadEnd || stuck -> "No route left. Undo a move."
+            route.deadEnd -> "No moves left. Undo a move."
+            stuck -> "No route to dock. Undo a move."
             else -> "Visit numbers in order, then dock. Never cross your wake."
         })
         repeat(5) { row ->
